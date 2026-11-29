@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weekly Hypertrophy & Functional Program</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #171a21;
+      --surface-2: #1f242e;
+      --border: #2c3342;
+      --text: #f0f3f8;
+      --muted: #9aa4b5;
+      --accent: #4f8cff;
+      --accent-soft: rgba(79, 140, 255, 0.16);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.16);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --purple: #a855f7;
+      --red: #ef4444;
+      --radius: 12px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .header-top {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    button {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    button:hover { border-color: var(--accent); }
+    button.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    button.deload-on {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    .tabs {
+      max-width: 960px;
+      margin: 12px auto 0;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab {
+      white-space: nowrap;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 20px auto;
+      padding: 0 16px;
+    }
+
+    .banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .banner h2 {
+      font-size: 1.25rem;
+      margin-bottom: 4px;
+    }
+
+    .banner p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .progress-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--green);
+      white-space: nowrap;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .card.superset {
+      border-left: 3px solid var(--purple);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ex-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    .badge-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .badge {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .badge.superset-badge {
+      color: var(--purple);
+      border-color: rgba(168, 85, 247, 0.4);
+      background: rgba(168, 85, 247, 0.12);
+    }
+
+    /* Inline Auto Rest Timer */
+    .timer-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .timer-box.running {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .timer-box.done {
+      border-color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .timer-display {
+      font-variant-numeric: tabular-nums;
+      font-size: 1.05rem;
+      font-weight: 800;
+      min-width: 52px;
+    }
+
+    .preset-group {
+      display: flex;
+      gap: 4px;
+    }
+
+    .preset-btn {
+      padding: 3px 7px;
+      font-size: 0.74rem;
+      border-radius: 6px;
+    }
+
+    .timer-actions button {
+      padding: 4px 8px;
+      font-size: 0.76rem;
+    }
+
+    /* Sets Table */
+    .sets-grid {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .set-row {
+      display: grid;
+      grid-template-columns: 36px 56px 1fr 1fr;
+      gap: 8px;
+      align-items: center;
+      background: var(--bg);
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .set-row.completed {
+      border-color: rgba(34, 197, 94, 0.45);
+      background: rgba(34, 197, 94, 0.06);
+    }
+
+    .set-check {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--green);
+      cursor: pointer;
+    }
+
+    .set-label {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    input[type="text"], input[type="number"] {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 9px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .notes-input {
+      margin-top: 10px;
+      font-size: 0.82rem;
+    }
+
+    /* Overview & Rules */
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .day-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .day-card:hover { border-color: var(--accent); }
+    .day-card h3 { font-size: 0.98rem; margin-bottom: 4px; }
+    .day-card p { font-size: 0.84rem; color: var(--muted); }
+
+    .rule-item {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .rule-item:last-child { border-bottom: none; }
+    .rule-item strong { color: var(--accent); display: block; margin-bottom: 3px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <h1>Hypertrophy & Functional Program</h1>
+    <div class="controls">
+      <button id="soundToggle" title="Toggle timer sound">Sound: ON</button>
+      <button id="deloadToggle" title="Reduce sets by 1 per exercise">Deload: OFF</button>
+      <button id="resetDayBtn">Reset Current Day</button>
+    </div>
+  </div>
+  <nav class="tabs" id="tabBar"></nav>
+</header>
+
+<main id="app"></main>
+
+<script>
+const PROGRAM = {
+  overview: {
+    title: "Weekly Schedule",
+    focus: "Tap any training day to jump straight into your workout.",
+    days: [
+      { day: "Monday", label: "Lower A (Glutes + Hamstrings)", tab: "lowerA" },
+      { day: "Tuesday", label: "Upper A (Back + Shoulders + Chest)", tab: "upperA" },
+      { day: "Wednesday", label: "Rest or Dedicated Core Routine", tab: "core" },
+      { day: "Thursday", label: "Lower B (Glutes + Quads + Hip Width)", tab: "lowerB" },
+      { day: "Friday", label: "Rest", tab: "overview" },
+      { day: "Saturday", label: "Upper B (Chest + Lats + Shoulders + Arms)", tab: "upperB" },
+      { day: "Sunday", label: "Optional Functional Fitness + Core (if skipped Wed)", tab: "sunday" }
+    ]
+  },
+  lowerA: {
+    title: "Lower A: Glutes + Hamstrings",
+    focus: "Glute projection, hamstring development, and posterior-chain strength.",
+    exercises: [
+      { id: "la1", name: "Barbell Romanian Deadlift", sets: 3, reps: "6–10 reps", restLabel: "2–3 min", presets: [120, 150, 180] },
+      { id: "la2", name: "Glute-Biased Bulgarian Split Squat", sets: 3, reps: "8–12 reps/leg", restLabel: "2 min", presets: [120] },
+      { id: "la3", name: "Stability-Ball Hamstring Curl", sets: 3, reps: "10–15 reps", restLabel: "90 sec", presets: [90] },
+      { id: "la4", name: "Banded Glute Kickback", sets: 2, reps: "12–20 reps/leg", restLabel: "60–90 sec", presets: [60, 75, 90] },
+      { id: "la5", name: "Side-Lying Hip Abduction", sets: 3, reps: "15–25 reps/side", restLabel: "60 sec", presets: [60] }
+    ]
+  },
+  upperA: {
+    title: "Upper A: Back + Shoulders + Chest",
+    focus: "Lat width, shoulder caps, upper-back health, and horizontal pressing.",
+    exercises: [
+      { id: "ua1", name: "Assisted Pull-Up or Band Lat Pulldown", sets: 3, reps: "6–12 reps", restLabel: "2–3 min", presets: [120, 150, 180] },
+      { id: "ua2", name: "Bench-Supported One-Arm Dumbbell Row", sets: 3, reps: "8–12 reps/side", restLabel: "2 min", presets: [120] },
+      { id: "ua3", name: "Dumbbell Shoulder Press", sets: 2, reps: "8–12 reps", restLabel: "2 min", presets: [120] },
+      { id: "ua4", name: "Anchored Band Chest Press", sets: 2, reps: "10–15 reps", restLabel: "90 sec", presets: [90] },
+      { id: "ua5", name: "Dumbbell Lateral Raise", sets: 3, reps: "12–20 reps", restLabel: "60–90 sec", presets: [60, 75, 90] },
+      { id: "ua6", name: "Band Face Pull", sets: 2, reps: "15–20 reps", restLabel: "60–90 sec", presets: [60, 75, 90] }
+    ]
+  },
+  lowerB: {
+    title: "Lower B: Glutes + Quads + Hip Width",
+    focus: "Glute fullness, lateral hip development, quadriceps, and unilateral strength.",
+    exercises: [
+      { id: "lb1", name: "Heels-Elevated Goblet Squat", sets: 3, reps: "8–12 reps", restLabel: "2 min", presets: [120] },
+      { id: "lb2", name: "Front-Foot-Elevated Reverse Lunge", sets: 3, reps: "8–12 reps/leg", restLabel: "2 min", presets: [120] },
+      { id: "lb3", name: "Banded Spanish Squat", sets: 2, reps: "12–20 reps", restLabel: "60–90 sec", presets: [60, 75, 90] },
+      { id: "lb4", name: "Seated Band Hamstring Curl", sets: 2, reps: "12–20 reps", restLabel: "60–90 sec", presets: [60, 75, 90] },
+      { id: "lb5", name: "Banded Hip Abduction", sets: 3, reps: "15–25 reps", restLabel: "60–90 sec", presets: [60, 75, 90] }
+    ]
+  },
+  upperB: {
+    title: "Upper B: Chest + Lats + Shoulders + Arms",
+    focus: "Upper-chest development, lat taper, rear delts, and direct arm growth.",
+    exercises: [
+      { id: "ub1", name: "Low-to-High Band Chest Press", sets: 3, reps: "12–15 reps", restLabel: "90 sec", presets: [90] },
+      { id: "ub2", name: "Assisted Pull-Up or Band Lat Pulldown", sets: 3, reps: "8–12 reps", restLabel: "2 min", presets: [120] },
+      { id: "ub3", name: "Dumbbell Lateral Raise", sets: 3, reps: "12–20 reps", restLabel: "60–90 sec", presets: [60, 75, 90] },
+      { id: "ub4", name: "Dumbbell Rear-Delt Fly", sets: 3, reps: "12–20 reps", restLabel: "60–90 sec", presets: [60, 75, 90] },
+      { id: "ub5", name: "Superset — Overhead Dumbbell Triceps Extension", sets: 3, reps: "10–15 reps", restLabel: "0 sec (go straight to curls)", presets: [0], superset: true, nextExId: "ub6" },
+      { id: "ub6", name: "Superset — Supinating Dumbbell Curl", sets: 3, reps: "10–15 reps", restLabel: "60–90 sec", presets: [60, 75, 90], superset: true }
+    ]
+  },
+  core: {
+    title: "Dedicated Core Routine",
+    focus: "Rectus abdominis hypertrophy, anti-extension, and deep trunk stability.",
+    exercises: [
+      { id: "c1", name: "Hanging Knee Raise with Pelvic Curl", sets: 3, reps: "8–12 reps", effort: "1–2 RIR", restLabel: "90–120 sec", presets: [90, 120] },
+      { id: "c2", name: "Ab-Wheel Rollout", sets: 3, reps: "6–12 reps", effort: "2 RIR", restLabel: "90–120 sec", presets: [90, 120] },
+      { id: "c3", name: "Weighted Crunch", sets: 3, reps: "10–15 reps", effort: "1–2 RIR", restLabel: "60–90 sec", presets: [60, 75, 90] },
+      { id: "c4", name: "Dead Bug (Slow Tempo)", sets: 2, reps: "8–10 reps/side", effort: "Controlled", restLabel: "45–60 sec", presets: [45, 60] }
+    ]
+  },
+  sunday: {
+    title: "Optional Sunday — Functional Fitness",
+    focus: "Movement quality, grip/carrying capacity, mobility, and low-impact cardio. Skip or shorten whenever fatigued before Monday.",
+    exercises: [
+      { id: "s1", name: "Lateral Lunge", sets: 2, reps: "8 reps/side", restLabel: "60 sec", presets: [60] },
+      { id: "s2", name: "Single-Leg Balance", sets: 2, reps: "30 sec/side", restLabel: "30 sec", presets: [30], workPresets: [30] },
+      { id: "s3", name: "Farmer Carry", sets: 3, reps: "30–45 sec", restLabel: "60–90 sec", presets: [60, 75, 90], workPresets: [30, 45] },
+      { id: "s4", name: "Mobility Sequence", sets: 1, reps: "5–8 min", restLabel: "None", presets: [0], workPresets: [300, 480] },
+      { id: "s5", name: "Brisk Walking", sets: 1, reps: "20–25 min", restLabel: "None", presets: [0], workPresets: [1200, 1500] }
+    ]
+  },
+  rules: {
+    title: "Key Execution & Progression Rules",
+    items: [
+      { title: "Progressing Band Chest Presses", desc: "Once you hit 15 reps on all sets on both Tuesday and Saturday, increase resistance by stepping further away from the anchor point (mark a spot on the floor for consistency), doubling up bands, or switching to a thicker band." },
+      { title: "Double Progression (Weights)", desc: "Keep the weight steady until you reach the top of the rep range across all sets, then add a small increment of weight and build back up from the bottom of the rep range." },
+      { title: "Effort Targets", desc: "Aim for 1–2 RIR (stopping 1 to 2 reps shy of failure) on main compound lifts and 0–1 RIR on safe isolation movements." },
+      { title: "Reactive Deload", desc: "Only take a deload week (reducing sets by 1 per exercise) when your rep performance stalls or drops across multiple sessions, soreness lingers past 72 hours, or joint fatigue accumulates." }
+    ]
+  }
+};
+
+const TABS = [
+  { id: "overview", label: "Schedule" },
+  { id: "lowerA", label: "Lower A" },
+  { id: "upperA", label: "Upper A" },
+  { id: "lowerB", label: "Lower B" },
+  { id: "upperB", label: "Upper B" },
+  { id: "core", label: "Core" },
+  { id: "sunday", label: "Sunday" },
+  { id: "rules", label: "Rules" }
+];
+
+const STORAGE_KEY = "hypertrophy_tracker_v2";
+let state = loadState();
+const timers = {}; // runtime intervals per exercise
+
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (saved) return saved;
+  } catch (e) {}
+  return {
+    activeTab: "lowerA",
+    deload: false,
+    sound: true,
+    logs: {},      // { exId: { sets: [{done, weight, reps}], note, chosenRest } }
+  };
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function formatSec(sec) {
+  if (sec <= 0) return "0:00";
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${m}:${s < 10 ? "0" : ""}${s}`;
+}
+
+function playChime() {
+  if (!state.sound) return;
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    [880, 1174.66].forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.18, ctx.currentTime + idx * 0.16);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.16 + 0.35);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + idx * 0.16);
+      osc.stop(ctx.currentTime + idx * 0.16 + 0.36);
+    });
+  } catch (e) {}
+}
+
+function getExLog(ex) {
+  if (!state.logs[ex.id]) {
+    state.logs[ex.id] = {
+      sets: Array.from({ length: ex.sets }, () => ({ done: false, weight: "", reps: "" })),
+      note: "",
+      chosenRest: ex.presets[0]
+    };
+  }
+  while (state.logs[ex.id].sets.length < ex.sets) {
+    state.logs[ex.id].sets.push({ done: false, weight: "", reps: "" });
+  }
+  return state.logs[ex.id];
+}
+
+function startTimer(exId, durationSec, mode = "REST") {
+  stopTimer(exId, false);
+  if (durationSec <= 0) return;
+
+  timers[exId] = {
+    remaining: durationSec,
+    total: durationSec,
+    running: true,
+    done: false,
+    mode
+  };
+  updateTimerUI(exId);
+
+  timers[exId].interval = setInterval(() => {
+    const t = timers[exId];
+    if (!t || !t.running) return;
+    t.remaining -= 1;
+    if (t.remaining <= 0) {
+      t.remaining = 0;
+      t.running = false;
+      t.done = true;
+      clearInterval(t.interval);
+      playChime();
+    }
+    updateTimerUI(exId);
+  }, 1000);
+}
+
+function togglePauseTimer(exId, defaultSec) {
+  const t = timers[exId];
+  if (!t || t.done) {
+    startTimer(exId, defaultSec, "REST");
+    return;
+  }
+  t.running = !t.running;
+  updateTimerUI(exId);
+}
+
+function stopTimer(exId, refresh = true) {
+  if (timers[exId] && timers[exId].interval) {
+    clearInterval(timers[exId].interval);
+  }
+  delete timers[exId];
+  if (refresh) updateTimerUI(exId);
+}
+
+function updateTimerUI(exId) {
+  const box = document.getElementById(`timer-box-${exId}`);
+  const disp = document.getElementById(`timer-disp-${exId}`);
+  const btn = document.getElementById(`timer-btn-${exId}`);
+  if (!box || !disp || !btn) return;
+
+  const ex = findExercise(exId);
+  const log = getExLog(ex);
+  const t = timers[exId];
+
+  box.classList.remove("running", "done");
+  if (!t) {
+    disp.textContent = formatSec(log.chosenRest);
+    btn.textContent = "Start";
+  } else if (t.done) {
+    box.classList.add("done");
+    disp.textContent = "DONE";
+    btn.textContent = "Restart";
+  } else {
+    if (t.running) box.classList.add("running");
+    disp.textContent = formatSec(t.remaining);
+    btn.textContent = t.running ? "Pause" : "Resume";
+  }
+}
+
+function findExercise(exId) {
+  for (const key of Object.keys(PROGRAM)) {
+    if (PROGRAM[key].exercises) {
+      const found = PROGRAM[key].exercises.find(e => e.id === exId);
+      if (found) return found;
+    }
+  }
+  return null;
+}
+
+function renderTabs() {
+  const bar = document.getElementById("tabBar");
+  bar.innerHTML = TABS.map(t => `
+    <button class="tab ${state.activeTab === t.id ? "active" : ""}" onclick="switchTab('${t.id}')">
+      ${t.label}
+    </button>
+  `).join("");
+}
+
+function switchTab(tabId) {
+  state.activeTab = tabId;
+  saveState();
+  renderTabs();
+  renderMain();
+}
+
+function handleSetToggle(exId, setIdx, checked) {
+  const ex = findExercise(exId);
+  const log = getExLog(ex);
+  log.sets[setIdx].done = checked;
+  saveState();
+
+  const row = document.getElementById(`set-row-${exId}-${setIdx}`);
+  if (row) row.classList.toggle("completed", checked);
+  updateDayProgress();
+
+  if (checked) {
+    if (ex.nextExId) {
+      const nextCard = document.getElementById(`card-${ex.nextExId}`);
+      if (nextCard) {
+        nextCard.scrollIntoView({ behavior: "smooth", block: "center" });
+        nextCard.style.borderColor = "var(--purple)";
+        setTimeout(() => { nextCard.style.borderColor = ""; }, 1400);
+      }
+    } else if (log.chosenRest > 0) {
+      startTimer(exId, log.chosenRest, "REST");
+    }
+  } else {
+    stopTimer(exId);
+  }
+}
+
+function selectPreset(exId, sec) {
+  const ex = findExercise(exId);
+  const log = getExLog(ex);
+  log.chosenRest = sec;
+  saveState();
+  stopTimer(exId);
+  renderMain();
+}
+
+function updateSetField(exId, setIdx, field, value) {
+  const ex = findExercise(exId);
+  const log = getExLog(ex);
+  log.sets[setIdx][field] = value;
+  saveState();
+}
+
+function updateNote(exId, value) {
+  const ex = findExercise(exId);
+  const log = getExLog(ex);
+  log.note = value;
+  saveState();
+}
+
+function updateDayProgress() {
+  const pill = document.getElementById("dayProgressPill");
+  const dayData = PROGRAM[state.activeTab];
+  if (!pill || !dayData || !dayData.exercises) return;
+
+  let total = 0;
+  let done = 0;
+  dayData.exercises.forEach(ex => {
+    const activeSets = state.deload ? Math.max(1, ex.sets - 1) : ex.sets;
+    const log = getExLog(ex);
+    total += activeSets;
+    for (let i = 0; i < activeSets; i++) {
+      if (log.sets[i]?.done) done++;
+    }
+  });
+  pill.textContent = `${done} / ${total} Sets Done`;
+}
+
+function renderMain() {
+  const app = document.getElementById("app");
+  const tab = state.activeTab;
+
+  if (tab === "overview") {
+    const o = PROGRAM.overview;
+    app.innerHTML = `
+      <div class="banner">
+        <div>
+          <h2>${o.title}</h2>
+          <p>${o.focus}</p>
+        </div>
+      </div>
+      <div class="week-grid">
+        ${o.days.map(d => `
+          <div class="day-card" onclick="switchTab('${d.tab}')">
+            <h3>${d.day}</h3>
+            <p>${d.label}</p>
+          </div>
+        `).join("")}
+      </div>
+    `;
+    return;
+  }
+
+  if (tab === "rules") {
+    const r = PROGRAM.rules;
+    app.innerHTML = `
+      <div class="banner">
+        <div><h2>${r.title}</h2></div>
+      </div>
+      <div class="card">
+        ${r.items.map(item => `
+          <div class="rule-item">
+            <strong>${item.title}</strong>
+            <p>${item.desc}</p>
+          </div>
+        `).join("")}
+      </div>
+    `;
+    return;
+  }
+
+  const workout = PROGRAM[tab];
+  app.innerHTML = `
+    <div class="banner">
+      <div>
+        <h2>${workout.title}</h2>
+        <p>${workout.focus}</p>
+      </div>
+      <div class="progress-pill" id="dayProgressPill">0 / 0 Sets Done</div>
+    </div>
+
+    ${workout.exercises.map(ex => {
+      const log = getExLog(ex);
+      const activeSets = state.deload ? Math.max(1, ex.sets - 1) : ex.sets;
+      const t = timers[ex.id];
+      const dispText = t ? (t.done ? "DONE" : formatSec(t.remaining)) : formatSec(log.chosenRest);
+
+      return `
+        <div class="card ${ex.superset ? "superset" : ""}" id="card-${ex.id}">
+          <div class="card-header">
+            <div>
+              <div class="ex-title">${ex.name}</div>
+              <div class="badge-row">
+                <span class="badge">${activeSets} sets × ${ex.reps}</span>
+                ${ex.effort ? `<span class="badge">Effort: ${ex.effort}</span>` : ""}
+                <span class="badge ${ex.superset ? "superset-badge" : ""}">Rest: ${ex.restLabel}</span>
+              </div>
+            </div>
+
+            ${log.chosenRest > 0 ? `
+              <div class="timer-box ${t?.running ? "running" : ""} ${t?.done ? "done" : ""}" id="timer-box-${ex.id}">
+                <span class="timer-display" id="timer-disp-${ex.id}">${dispText}</span>
+                ${ex.presets.length > 1 ? `
+                  <div class="preset-group">
+                    ${ex.presets.map(p => `
+                      <button class="preset-btn ${log.chosenRest === p ? "active" : ""}" onclick="selectPreset('${ex.id}', ${p})">
+                        ${p >= 60 ? (p % 60 === 0 ? (p / 60) + "m" : Math.floor(p / 60) + "m" + (p % 60) + "s") : p + "s"}
+                      </button>
+                    `).join("")}
+                  </div>
+                ` : ""}
+                <div class="timer-actions">
+                  <button id="timer-btn-${ex.id}" onclick="togglePauseTimer('${ex.id}', ${log.chosenRest})">${t && !t.done ? (t.running ? "Pause" : "Resume") : "Start"}</button>
+                  <button onclick="stopTimer('${ex.id}')">Reset</button>
+                </div>
+              </div>
+            ` : ""}
+          </div>
+
+          ${ex.workPresets ? `
+            <div style="margin-bottom:10px; display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+              <span style="font-size:0.78rem; color:var(--muted); font-weight:600;">Work Timer:</span>
+              ${ex.workPresets.map(wp => `
+                <button class="preset-btn" onclick="startTimer('${ex.id}', ${wp}, 'WORK')">
+                  Start ${wp >= 60 ? (wp / 60) + "m" : wp + "s"}
+                </button>
+              `).join("")}
+            </div>
+          ` : ""}
+
+          <div class="sets-grid">
+            ${Array.from({ length: activeSets }).map((_, idx) => {
+              const s = log.sets[idx];
+              return `
+                <div class="set-row ${s.done ? "completed" : ""}" id="set-row-${ex.id}-${idx}">
+                  <input type="checkbox" class="set-check" ${s.done ? "checked" : ""}
+                    onchange="handleSetToggle('${ex.id}', ${idx}, this.checked)" />
+                  <span class="set-label">Set ${idx + 1}</span>
+                  <input type="text" placeholder="Weight / Band" value="${s.weight}"
+                    oninput="updateSetField('${ex.id}', ${idx}, 'weight', this.value)" />
+                  <input type="text" placeholder="Reps / Time" value="${s.reps}"
+                    oninput="updateSetField('${ex.id}', ${idx}, 'reps', this.value)" />
+                </div>
+              `;
+            }).join("")}
+          </div>
+
+          <input type="text" class="notes-input" placeholder="Notes (e.g. band distance, RIR, form cue)..."
+            value="${log.note}" oninput="updateNote('${ex.id}', this.value)" />
+        </div>
+      `;
+    }).join("")}
+  `;
+
+  updateDayProgress();
+}
+
+// Header controls
+document.getElementById("soundToggle").addEventListener("click", (e) => {
+  state.sound = !state.sound;
+  e.target.textContent = `Sound: ${state.sound ? "ON" : "OFF"}`;
+  saveState();
+});
+
+document.getElementById("deloadToggle").addEventListener("click", (e) => {
+  state.deload = !state.deload;
+  e.target.textContent = `Deload: ${state.deload ? "ON (-1 set)" : "OFF"}`;
+  e.target.classList.toggle("deload-on", state.deload);
+  saveState();
+  renderMain();
+});
+
+document.getElementById("resetDayBtn").addEventListener("click", () => {
+  const workout = PROGRAM[state.activeTab];
+  if (!workout || !workout.exercises) return;
+  workout.exercises.forEach(ex => {
+    stopTimer(ex.id, false);
+    const log = getExLog(ex);
+    log.sets.forEach(s => { s.done = false; });
+  });
+  saveState();
+  renderMain();
+});
+
+// Init UI states
+document.getElementById("soundToggle").textContent = `Sound: ${state.sound ? "ON" : "OFF"}`;
+const deloadBtn = document.getElementById("deloadToggle");
+deloadBtn.textContent = `Deload: ${state.deload ? "ON (-1 set)" : "OFF"}`;
+deloadBtn.classList.toggle("deload-on", state.deload);
+
+renderTabs();
+renderMain();
+</script>
+</body>
+</html>
